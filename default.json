@@ -10,10 +10,10 @@
   "ignorePresets": ["security:minimumReleaseAgeNpm"],
   "timezone": "Asia/Tokyo",
   "minimumReleaseAge": "1 day",
-  "prConcurrentLimit": 2,
   "platformAutomerge": false,
   "lockFileMaintenance": {
-    "extends": ["schedule:weekends"]
+    "automerge": true,
+    "schedule": ["* * * * 0,6"]
   },
   "pin": {
     "automerge": true
@@ -25,7 +25,7 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "0.x releases may break APIs, so review each one in its own PR.",
+      "description": "0.x releases of direct dependencies may break APIs, so review each one in its own PR; lock file maintenance still refreshes transitive ones within their ranges.",
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "/^0/",
       "groupName": null
