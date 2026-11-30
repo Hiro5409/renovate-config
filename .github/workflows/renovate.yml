@@ -12,6 +12,7 @@ concurrency:
 
 jobs:
   renovate:
+    name: Renovate ${{ matrix.repositories }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # The environment admits only main, so branch workflows cannot read the App's private key.
