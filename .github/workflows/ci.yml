@@ -14,6 +14,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The same image as the Renovate workflow, so the preset is validated by the Renovate that reads it.
+      - name: Validate Renovate config
+        uses: docker://ghcr.io/renovatebot/renovate:45.6.3@sha256:5fc81aa3ac018cff72be46a3f98f627bc21ab5b7c6aed7b3fe120597d3925aff
+        with:
+          args: renovate-config-validator --no-global --strict default.json renovate.json
+
   workflows:
     runs-on: ubuntu-latest
     timeout-minutes: 10

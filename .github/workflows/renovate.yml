@@ -14,6 +14,21 @@ jobs:
   renovate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The environment admits only main, so branch workflows cannot read the App's private key.
+    environment:
+      name: renovate
+      deployment: false
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repositories: attio-cli,figma-cli,renovate-config
+            allowed-commands: "[]"
+          # postUpgradeTasks run repository code with the job's token, so they get a job and token of their own.
+          - repositories: freee-cli
+            allowed-commands: >-
+              ["^mise exec bun -- bun ci --ignore-scripts$",
+              "^mise exec bun -- bun run generate-types$"]
 
     steps:
       - name: Create GitHub App token
@@ -23,7 +38,7 @@ jobs:
           client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
           # Renovate autodiscovers the repositories this token reaches.
-          repositories: attio-cli,figma-cli,freee-cli,renovate-config
+          repositories: ${{ matrix.repositories }}
           permission-administration: read
           permission-checks: write
           permission-contents: write
@@ -40,6 +55,4 @@ jobs:
           renovate-image: ghcr.io/renovatebot/renovate:45.6.3@sha256:5fc81aa3ac018cff72be46a3f98f627bc21ab5b7c6aed7b3fe120597d3925aff
         env:
           RENOVATE_AUTODISCOVER: "true"
-          RENOVATE_ALLOWED_COMMANDS: >-
-            ["^mise exec bun -- bun ci --ignore-scripts$",
-            "^mise exec bun -- bun run generate-types$"]
+          RENOVATE_ALLOWED_COMMANDS: ${{ matrix.allowed-commands }}
