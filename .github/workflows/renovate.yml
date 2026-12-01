@@ -2,7 +2,7 @@ name: Renovate
 
 on:
   schedule:
-    # Early in the day, so a delayed scheduled run still lands on the same day.
+    # Run early to leave room for delayed starts within the same JST day.
     - cron: "23 5 * * *"
       timezone: Asia/Tokyo
   workflow_dispatch:
